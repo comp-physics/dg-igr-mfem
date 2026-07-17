@@ -1,0 +1,73 @@
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Linker files
+*.ilk
+
+# Debugger Files
+*.pdb
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# debug information files
+*.dwo
+
+# Dependencies in Dev
+.vscode/
+mfem/
+scratch/
+tpls/
+tpl/*
+!tpl/mfem
+!tpl/mfem/
+data/
+build
+*/*/build/
+*/*/backup
+*/backup
+MFEM_examples/
+notes/
+.DS_Store
+.spack-env
+spack.lock
+paper-runs/
+spack-envs/*/.spack-env/
+spack-envs/generated/
+.spack-portable/
+euler-*
+vtk_output
+build_*/
+build-*/
+install-*/
+tests/perf*
+out/
+__pycache__
+# supersonic_example/backup

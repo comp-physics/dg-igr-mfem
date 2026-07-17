@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "paper": {
+    "title": "Information geometric regularized Discontinuous Galerkin Semidiscretization of the Euler Equations",
+    "authors": [
+      "Brook Eyob",
+      "Jesus Arias",
+      "Spencer H. Bryngelson",
+      "Florian Schaefer"
+    ],
+    "manuscript_section": "MFEM implementation"
+  },
+  "defaults": {
+    "launcher": "mpirun",
+    "environment": {},
+    "ranks": {
+      "smoke": [1, 6],
+      "full": [6]
+    },
+    "common_args": []
+  },
+  "cases": [
+    {
+      "id": "sedov_taylor",
+      "title": "Smoothed Sedov-Taylor blast wave",
+      "executable": "build-cpu/examples/sedov_taylor_blast/sedov_taylor_blast",
+      "paper_figure": {
+        "manuscript_input": "figures/sedov_blast_wave/sedov_blast_wave_2D_mfem_snapshots.tex",
+        "image_run_token": "sedov_taylor_blast__ca_5.0_o_3_rs_0_rp_2_tf_1.0_dt_save_0.01_c_0.25__0003",
+        "snapshot_times": [0.15, 0.35],
+        "fields": ["density", "energy", "sigma"]
+      },
+      "expected_dataset": "out/sedov_taylor_blast/sedov_taylor_blast_p_3_ref_2_is_L2_ig_L2_ca_5",
+      "profiles": {
+        "full": [
+          "-no-glvis",
+          "-is",
+          "L2",
+          "-ig",
+          "L2",
+          "-ca",
+          "5.0",
+          "-o",
+          "3",
+          "-rs",
+          "0",
+          "-rp",
+          "2",
+          "-tf",
+          "1.0",
+          "-dt_save",
+          "0.01",
+          "-c",
+          "0.25"
+        ],
+        "smoke": [
+          "-no-vtk",
+          "-ial",
+          "average",
+          "-ca",
+          "5.0",
+          "-o",
+          "1",
+          "-rs",
+          "0",
+          "-rp",
+          "0",
+          "-tf",
+          "1e-4",
+          "-c",
+          "0.25"
+        ]
+      }
+    },
+    {
+      "id": "inoue_hattori",
+      "title": "Inoue-Hattori shock-vortex interaction",
+      "executable": "build-cpu/examples/inoue_hattori_large_domain/inoue_hattori_large_domain_slip_tb",
+      "paper_figure": {
+        "manuscript_input": "figures/shock_votex/shock_vortex_2D_snapshots_10-0.tex",
+        "image_run_token": "inoue_hattori_large_domain_slip_tb__ca_5.0_o_3_rs_0_rp_2_tf_10.0_dt_save_0.1_c_0.25__0003",
+        "snapshot_times": [10.0],
+        "fields": ["energy", "vorticity", "sigma"]
+      },
+      "expected_dataset": "out/inoue_hattori_large_domain_slip_tb/inoue_hattori_large_domain_slip_tb_p_3_ref_2_is_L2_ig_L2_ca_5",
+      "profiles": {
+        "full": [
+          "-no-glvis",
+          "-is",
+          "L2",
+          "-ig",
+          "L2",
+          "-ca",
+          "5.0",
+          "-o",
+          "3",
+          "-rs",
+          "0",
+          "-rp",
+          "2",
+          "-tf",
+          "10.0",
+          "-dt_save",
+          "0.1",
+          "-c",
+          "0.25"
+        ],
+        "smoke": [
+          "-no-vtk",
+          "-ial",
+          "average",
+          "-ca",
+          "5.0",
+          "-o",
+          "1",
+          "-rs",
+          "0",
+          "-rp",
+          "0",
+          "-tf",
+          "1e-4",
+          "-c",
+          "0.25"
+        ]
+      }
+    },
+    {
+      "id": "supersonic_cylinder",
+      "title": "Supersonic flow past a cylinder",
+      "executable": "build-cpu/examples/supersonic_example_w_igr/supersonic_cylinder_w_igr",
+      "paper_figure": {
+        "manuscript_input": "figures/supersonic_cylinder/supersonic_cylinder_2D_snapshots.tex",
+        "image_run_token": "supersonic_cylinder_w_igr__ca_1.0_o_2_rs_0_rp_3_tf_4.0_dt_save_0.01_c_0.95__0002",
+        "snapshot_times": [3.0],
+        "fields": ["density", "pressure", "sigma"]
+      },
+      "expected_dataset": "out/supersonic_cylinder_w_igr/supersonic_cylinder_w_igr_p_2_ref_3_is_L2_ig_L2_ca_1",
+      "ranks": {
+        "full": [64]
+      },
+      "profiles": {
+        "full": [
+          "-rs",
+          "0",
+          "-rp",
+          "3",
+          "-o",
+          "2",
+          "-c",
+          "0.95",
+          "-vs",
+          "10",
+          "-ca",
+          "1.0",
+          "-is",
+          "L2",
+          "-ig",
+          "L2",
+          "-vx",
+          "3.0",
+          "-vy",
+          "0.0",
+          "--igr-linear-solver",
+          "gmres",
+          "-dt_save",
+          "0.01"
+        ],
+        "smoke": [
+          "-no-vtk",
+          "-ial",
+          "max",
+          "-ca",
+          "1.0",
+          "-o",
+          "1",
+          "-rs",
+          "0",
+          "-rp",
+          "0",
+          "-tf",
+          "1e-5",
+          "-c",
+          "0.95"
+        ]
+      }
+    }
+  ]
+}
